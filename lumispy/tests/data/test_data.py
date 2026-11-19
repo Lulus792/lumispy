@@ -31,3 +31,13 @@ def test_nanoparticles():
     assert isinstance(s, lum.signals.CLSEMSpectrum)
     assert s.axes_manager.navigation_dimension == 2
     assert s._signal_type == "CL_SEM"
+
+
+def test_ingan_transient_map():
+    s = lum.data.ingan_transient_map()
+    assert isinstance(s, lum.signals.LumiTransient)
+    assert s.axes_manager.navigation_dimension == 2
+    assert s.axes_manager.signal_dimension == 1
+    assert s._signal_type == "Transient"
+    assert s.data.shape == (30, 30, 525)
+    assert s.axes_manager.signal_axes[0].units == "ns"

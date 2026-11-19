@@ -40,6 +40,8 @@ extensions = [
     "sphinx_gallery.gen_gallery",
 ]
 
+exclude_patterns = ["api/**"]
+
 intersphinx_mapping = {
     "exspy": ("https://hyperspy.org/exspy/", None),
     "hyperspy": ("https://hyperspy.org/hyperspy-doc/current/", None),

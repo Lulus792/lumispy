@@ -7,6 +7,7 @@
    :nosignatures:
 
     asymmetric_peak_map
+    ingan_transient_map
     nanoparticles
 
 .. automodule:: lumispy.data

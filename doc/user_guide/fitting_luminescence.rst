@@ -26,6 +26,38 @@ TODO: Show how to extract the *modeled signal* with all/one component.
 
 
 
+.. _fitting_transients:
+
+Fitting luminescence transients
+===============================
+
+The :class:`~lumispy.components.ConvGaussExp` component describes an
+exponential decay convolved with a Gaussian instrument response function
+(IRF). The parameters ``tau`` and ``sigma`` describe the decay time and
+Gaussian width, respectively. Both are expressed in the units of the time axis.
+
+The following example fits an InGaN transient averaged over its navigation
+positions:
+
+.. code-block:: python
+
+    import lumispy as lum
+    from lumispy.components import ConvGaussExp
+
+    s = lum.data.ingan_transient_map().mean()
+    model = s.create_model()
+    decay = ConvGaussExp(height=450, t0=2.64, sigma=0.035, tau=0.10)
+    model.append(decay)
+    decay.tau.bmin = 0.005
+    decay.tau.bmax = 0.5
+    model.fit(bounded=True)
+
+The default lower bound of ``tau`` is 1, so it must be adjusted for the
+sub-nanosecond decay in this dataset. See the :ref:`transient fitting example
+<sphx_glr_auto_examples_model_fitting_transient_model_fitting.py>` for the
+complete fit with bounds on the other parameters.
+
+
 .. _fitting_variance:
 
 Signal variance (noise)
