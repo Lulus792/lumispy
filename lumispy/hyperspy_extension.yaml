@@ -195,3 +195,6 @@ components1D:
     module: lumispy.components.convolved_gaussian_two_exponential
     class: ConvGaussTwoExp
 
+  eb9c4c58-b518-49d5-9154-276870722591:
+    module: lumispy.components.sequential_decay
+    class: SequentialDecay

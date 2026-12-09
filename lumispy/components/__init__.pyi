@@ -18,10 +18,12 @@
 
 from .convolved_gaussian_exponential import ConvGaussExp
 from .convolved_gaussian_two_exponential import ConvGaussTwoExp
+from .sequential_decay import SequentialDecay
 
 __all__ = [
     "ConvGaussExp",
     "ConvGaussTwoExp",
+    "SequentialDecay",
 ]
 
 

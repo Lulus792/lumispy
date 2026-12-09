@@ -71,6 +71,21 @@ transient with two exponential decays convolved with one Gaussian instrument
 response. Both decay times are free parameters.
 
 
+Sequential population transfer
+------------------------------
+
+If a precursor feeds an initially empty emitting state, its emission rises as
+the precursor loses population. The :class:`~lumispy.components.SequentialDecay`
+component describes this rise and the subsequent decay, including a Gaussian
+instrument response. Its area is the time-integrated emission. The signal from
+the emitting state alone gives the same fit when the two lifetimes are exchanged.
+
+In the :ref:`Ga(As,Sb) population transfer example
+<sphx_glr_auto_examples_model_fitting_sequential_decay.py>`, the higher-energy
+band supplies an estimate of the precursor lifetime. The fit to the lower-energy
+band uses this lifetime, the same excitation time and the same response width.
+
+
 .. _fitting_variance:
 
 Signal variance (noise)

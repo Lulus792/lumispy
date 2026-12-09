@@ -8,6 +8,7 @@
       
     ConvGaussExp
     ConvGaussTwoExp
+    SequentialDecay
 
 .. automodule:: lumispy.components
    :members:
