@@ -18,13 +18,13 @@
 
 from .data_utils import (
     asymmetric_peak_map,
-    asymmetric_peak_map_cleaned,
+    ingan_hyperspectral_map,
     nanoparticles,
 )
 
 __all__ = [
     "asymmetric_peak_map",
-    "asymmetric_peak_map_cleaned",
+    "ingan_hyperspectral_map",
     "nanoparticles",
 ]
 

@@ -10,13 +10,14 @@ The centroid can be useful for asymmetric peaks.
 # %%
 import lumispy as lum
 
-# Load a preprocessed spectrum image containing asymmetric peaks.
-s = lum.data.asymmetric_peak_map_cleaned()
+# Load the InGaN spectrum image.
+s = lum.data.ingan_hyperspectral_map()
 s.plot()
 
 # %%
-# Calculate the centroid at each navigation position and plot the result.
-centroid = s.centroid()
+# Remove the constant background and isolate the short-wavelength band.
+corrected = s.remove_background(signal_range=(348.0, 360.0), background_type="Offset")
+centroid = corrected.centroid(signal_range=(370.0, 440.0))
 centroid.plot(cmap="viridis")
 
 # sphinx_gallery_start_ignore

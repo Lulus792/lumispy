@@ -40,17 +40,16 @@ def asymmetric_peak_map():
         return hs.load(file_path, mode="r", reader="hspy")
 
 
-def asymmetric_peak_map_cleaned():
-    """Load a preprocessed spectrum image containing broad asymmetric peaks.
+def ingan_hyperspectral_map():
+    """Load an InGaN cathodoluminescence spectrum image.
 
-    Spikes and noise have been reduced using median filtering and
-    Savitzky-Golay smoothing. The background has not been removed.
+    The map contains 20 × 20 spectra with 334 wavelength channels.
 
     Returns
     -------
     :py:class:`~lumispy.signals.CLSpectrum`
     """
-    file_path = _resolve_dir().joinpath("asymmetric_peak_map_cleaned.hspy")
+    file_path = _resolve_dir().joinpath("ingan_hyperspectral_map.hspy")
     with warnings.catch_warnings():
         warnings.simplefilter("ignore", category=UserWarning)
         return hs.load(file_path, mode="r", reader="hspy")

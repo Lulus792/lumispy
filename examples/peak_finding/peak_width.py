@@ -10,18 +10,19 @@ after subtracting a constant background.
 # %%
 import lumispy as lum
 
-# Load a preprocessed spectrum image containing asymmetric peaks and plot the spectra.
-s = lum.data.asymmetric_peak_map_cleaned()
+# Load the InGaN spectrum image and plot the spectra.
+s = lum.data.ingan_hyperspectral_map()
 s.plot()
 
 # %%
-# Estimate a constant background in the 540-590 nm range and subtract it
+# Estimate a constant background in the 348–360 nm range and subtract it
 # without interactive parameter selection.
-corrected = s.remove_background(signal_range=(540.0, 590.0), background_type="Offset")
+corrected = s.remove_background(signal_range=(348.0, 360.0), background_type="Offset")
 
-# Limit the analysis to the main emission band between 600 and 750 nm.
-peak = corrected.isig[600.0:750.0]
-width, left, right = peak.estimate_peak_width(return_interval=True)
+# Limit the analysis to the short-wavelength band. A width is undefined where the
+# spectrum has more or fewer than two half-maximum crossings.
+peak = corrected.isig[370.0:440.0]
+width = peak.estimate_peak_width()
 width.metadata.Signal.quantity = "Peak width (nm)"
 
 # %%

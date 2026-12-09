@@ -26,8 +26,10 @@ def test_asymmetric_peak_map():
     assert s._signal_type == "CL"
 
 
-def test_asymmetric_peak_map_cleaned():
-    s = lum.data.asymmetric_peak_map_cleaned()
+def test_ingan_hyperspectral_map():
+    s = lum.data.ingan_hyperspectral_map()
+    assert s.data.shape == (20, 20, 334)
+    assert s.axes_manager.signal_axes[0].units == "nm"
     assert isinstance(s, lum.signals.CLSpectrum)
     assert s.axes_manager.navigation_dimension == 2
     assert s._signal_type == "CL"
