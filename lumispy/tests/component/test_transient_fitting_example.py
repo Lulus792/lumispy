@@ -16,28 +16,25 @@
 # You should have received a copy of the GNU General Public License
 # along with LumiSpy. If not, see <https://www.gnu.org/licenses/#GPL>.
 
+import hyperspy.api as hs
 import numpy as np
 
 import lumispy as lum
 from lumispy.components import ConvGaussExp
 
 
-def test_ingan_transient_fit():
-    s = lum.data.ingan_transient_map().mean()
-    model = s.create_model()
-    decay = ConvGaussExp(height=450, t0=2.64, sigma=0.035, tau=0.10)
-    model.append(decay)
+def test_single_exponential_transient_fit():
+    transient = lum.data.single_exponential_transient()
+    model = transient.create_model()
+    decay = ConvGaussExp(height=1, t0=5, sigma=10, tau=250)
+    offset = hs.model.components1D.Offset(offset=7e-3)
+    model.extend([decay, offset])
+    result = model.fit(
+        optimizer="Nelder-Mead", loss_function="ML-poisson", return_info=True
+    )
 
-    decay.t0.bmin = 2.55
-    decay.t0.bmax = 2.75
-    decay.sigma.bmin = 0.005
-    decay.sigma.bmax = 0.15
-    decay.tau.bmin = 0.005
-    decay.tau.bmax = 0.5
-
-    model.fit(bounded=True)
-
-    assert 0.08 < decay.tau.value < 0.11
-    assert 0.02 < decay.sigma.value < 0.05
-    residual = s.data - model.as_signal().data
-    assert np.sqrt(np.mean(residual**2)) < 0.02 * np.max(s.data)
+    assert result.success, result.message
+    assert 220 < decay.tau.value < 320
+    assert 8 < decay.sigma.value < 20
+    residual = transient.data - model.as_signal().data
+    assert np.sqrt(np.mean(residual**2)) < 0.05

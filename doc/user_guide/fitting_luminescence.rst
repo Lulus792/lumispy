@@ -43,7 +43,7 @@ heights and lifetimes, but share the onset ``t0`` and Gaussian width
 exponential time constants describe the decays.
 
 See :ref:`sphx_glr_auto_examples_model_fitting_transient_model_fitting.py` for a
-single-exponential fit to a mean transient and
+single-exponential fit to a spectrally selected quantum-well transient and
 :ref:`sphx_glr_auto_examples_model_fitting_gaassb_streak.py` for a
 two-exponential fit to a wavelength-integrated streak image.
 
